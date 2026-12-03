@@ -25,7 +25,7 @@ public class DataLoader extends AsyncTask<String, Void, ArrayList<String>> {
 
     }
     public interface DataLoadListener {
-        void onDataLoaded(String data);
+        void onDataLoaded(ArrayList<String> data);
     }
 
     public void DownloadRates() {
@@ -53,7 +53,9 @@ public class DataLoader extends AsyncTask<String, Void, ArrayList<String>> {
     @Override
     protected void onPostExecute(ArrayList<String> currencies) {
         Log.d(TAG, "onPostExecute: starts");
-        listener.onDataLoaded(String.valueOf(currencies));
+        if (listener != null) {
+            listener.onDataLoaded(currencies);
+        }
     }
 
 }
